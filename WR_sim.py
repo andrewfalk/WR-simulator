@@ -33,7 +33,24 @@ else:
     wrs = [work_relatedness_single(burden, age, x) for x in xs]
 
 current_wr = work_relatedness_single(burden, age, duration)
-st.write(f"현재 설정 WR = **{current_wr:.3f}**")
+
+# 현재 WR을 시각적으로 강조
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    st.metric(
+        label="📊 현재 설정 WR (Work Relatedness)",
+        value=f"{current_wr:.3f}",
+        delta=f"{(current_wr - ref_wr):.3f} vs Ref WR",
+        delta_color="normal"
+    )
+
+    # WR 수준에 따른 시각적 피드백
+    if current_wr >= 0.7:
+        st.success("🔴 높은 업무관련성")
+    elif current_wr >= 0.4:
+        st.warning("🟡 중간 업무관련성")
+    else:
+        st.info("🟢 낮은 업무관련성")
 
 # 그래프
 fig, ax = plt.subplots()
